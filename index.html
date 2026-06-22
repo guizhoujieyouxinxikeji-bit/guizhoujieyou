@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>贵州解忧信息科技有限公司 - 专业软件开发服务</title>
+    <meta name="description" content="贵州解忧信息科技有限公司，专业提供进销存、ERP、CRM、网站、APP等全品类软件开发服务，价格实惠，品质保障。">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #1a56db;
+            --primary-dark: #1e40af;
+            --bg: #f8fafc;
+            --white: #ffffff;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+            --success: #059669;
+            --radius: 12px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.7;
+        }
+
+        /* Nav */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            background: rgba(255,255,255,0.92); backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-inner {
+            max-width: 1200px; margin: 0 auto; padding: 0 24px;
+            display: flex; align-items: center; justify-content: space-between; height: 64px;
+        }
+        .logo { font-size: 20px; font-weight: 700; color: var(--primary); }
+        .nav-links { display: flex; gap: 32px; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--text-light); font-size: 15px; transition: color .2s; }
+        .nav-links a:hover { color: var(--primary); }
+
+        /* Hero */
+        .hero {
+            padding: 160px 24px 100px;
+            text-align: center;
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 50%, #e0e7ff 100%);
+        }
+        .hero h1 { font-size: 44px; font-weight: 800; color: #0f172a; margin-bottom: 16px; letter-spacing: -1px; }
+        .hero h1 span { color: var(--primary); }
+        .hero .subtitle { font-size: 20px; color: var(--text-light); max-width: 680px; margin: 0 auto 32px; }
+        .hero .badge-group { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+        .badge {
+            background: var(--white); padding: 8px 20px; border-radius: 100px;
+            font-size: 14px; color: var(--primary); font-weight: 500;
+            box-shadow: 0 1px 3px rgba(0,0,0,.06);
+        }
+
+        /* Section */
+        section { padding: 80px 24px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .section-title { text-align: center; margin-bottom: 56px; }
+        .section-title h2 { font-size: 32px; font-weight: 700; margin-bottom: 12px; }
+        .section-title p { color: var(--text-light); font-size: 17px; }
+
+        /* Features */
+        #services { background: var(--white); }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .card {
+            background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius);
+            padding: 36px 28px; transition: transform .2s, box-shadow .2s;
+        }
+        .card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,.08); }
+        .card-icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 20px; }
+        .card h3 { font-size: 18px; margin-bottom: 8px; }
+        .card p { color: var(--text-light); font-size: 14px; }
+        .icon-blue { background: #dbeafe; color: var(--primary); }
+        .icon-green { background: #d1fae5; color: var(--success); }
+        .icon-purple { background: #ede9fe; color: #7c3aed; }
+        .icon-orange { background: #ffedd5; color: #ea580c; }
+        .icon-pink { background: #fce7f3; color: #db2777; }
+        .icon-teal { background: #ccfbf1; color: #0d9488; }
+
+        /* Cases */
+        #cases { background: var(--bg); }
+        .cases-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+        .case-card {
+            background: var(--white); border: 1px solid var(--border); border-radius: var(--radius);
+            padding: 32px; transition: transform .2s;
+        }
+        .case-card:hover { transform: translateY(-2px); }
+        .case-tag {
+            display: inline-block; padding: 4px 12px; border-radius: 6px;
+            font-size: 12px; font-weight: 600; margin-bottom: 16px;
+        }
+        .case-tag.erp { background: #dbeafe; color: var(--primary); }
+        .case-tag.crm { background: #d1fae5; color: var(--success); }
+        .case-tag.inventory { background: #ffedd5; color: #ea580c; }
+        .case-tag.web { background: #ede9fe; color: #7c3aed; }
+        .case-tag.app { background: #fce7f3; color: #db2777; }
+        .case-tag.custom { background: #ccfbf1; color: #0d9488; }
+        .case-card h3 { font-size: 18px; margin-bottom: 12px; }
+        .case-card .case-client { color: var(--text-light); font-size: 13px; margin-bottom: 12px; }
+        .case-card .case-desc { font-size: 14px; color: var(--text-light); line-height: 1.8; }
+        .case-card .case-highlights { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+        .case-card .case-highlights span {
+            background: var(--bg); padding: 4px 10px; border-radius: 6px; font-size: 12px; color: var(--text-light);
+        }
+
+        /* Pricing */
+        #pricing { background: var(--white); }
+        .pricing-box {
+            max-width: 520px; margin: 0 auto; text-align: center;
+            background: var(--bg); border: 2px solid var(--primary); border-radius: var(--radius); padding: 48px 40px;
+        }
+        .pricing-box .price-label { font-size: 14px; color: var(--text-light); margin-bottom: 8px; }
+        .pricing-box .price-value { font-size: 28px; font-weight: 700; color: var(--primary); margin-bottom: 16px; }
+        .pricing-box .price-note { font-size: 14px; color: var(--text-light); line-height: 1.8; }
+
+        /* Contact */
+        #contact { background: var(--bg); }
+        .contact-box {
+            max-width: 600px; margin: 0 auto; background: var(--white);
+            border: 1px solid var(--border); border-radius: var(--radius); padding: 48px; text-align: center;
+        }
+        .contact-box .email {
+            font-size: 22px; color: var(--primary); font-weight: 600; margin: 20px 0;
+            display: inline-block; text-decoration: none;
+        }
+        .contact-box .email:hover { text-decoration: underline; }
+        .contact-box .cta-text { color: var(--text-light); font-size: 15px; margin-bottom: 24px; }
+
+        .btn {
+            display: inline-block; padding: 14px 36px; border-radius: 8px;
+            font-size: 16px; font-weight: 600; text-decoration: none; cursor: pointer;
+            transition: all .2s; border: none;
+        }
+        .btn-primary { background: var(--primary); color: #fff; }
+        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
+
+        /* Footer */
+        footer {
+            text-align: center; padding: 40px 24px; color: var(--text-light); font-size: 14px;
+            border-top: 1px solid var(--border);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 28px; }
+            .grid-3 { grid-template-columns: 1fr; }
+            .cases-grid { grid-template-columns: 1fr; }
+            .nav-links { gap: 16px; }
+        }
+
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-inner">
+        <div class="logo">解忧科技</div>
+        <ul class="nav-links">
+            <li><a href="#services">服务</a></li>
+            <li><a href="#cases">案例</a></li>
+            <li><a href="#pricing">价格</a></li>
+            <li><a href="#contact">联系</a></li>
+        </ul>
+    </div>
+</nav>
+
+<header class="hero">
+    <h1><span>贵州解忧信息科技</span>有限公司</h1>
+    <p class="subtitle">全品类软件开发服务商 —— ERP、CRM、进销存、网站、APP，您需要的我们都能做，价格实惠，品质保障。</p>
+    <div class="badge-group">
+        <span class="badge">进销存管理系统</span>
+        <span class="badge">ERP 系统</span>
+        <span class="badge">CRM 系统</span>
+        <span class="badge">企业建站</span>
+        <span class="badge">APP 开发</span>
+        <span class="badge">定制开发</span>
+    </div>
+</header>
+
+<section id="services">
+    <div class="container">
+        <div class="section-title">
+            <h2>核心服务</h2>
+            <p>覆盖企业经营管理全场景，一站式软件开发解决方案</p>
+        </div>
+        <div class="grid-3">
+            <div class="card">
+                <div class="card-icon icon-orange">📦</div>
+                <h3>进销存管理系统</h3>
+                <p>采购、销售、库存一体化管理，实时数据看板，多仓库协同，帮助企业精准管控商品流转，降低库存成本。</p>
+            </div>
+            <div class="card">
+                <div class="card-icon icon-blue">🏭</div>
+                <h3>ERP 系统</h3>
+                <p>财务、供应链、生产制造、人力资源全模块覆盖，支持多组织架构，助力企业实现数字化转型。</p>
+            </div>
+            <div class="card">
+                <div class="card-icon icon-green">🤝</div>
+                <h3>CRM 系统</h3>
+                <p>客户全生命周期管理，销售漏斗、营销自动化、售后服务一体化，提升客户转化率与复购率。</p>
+            </div>
+            <div class="card">
+                <div class="card-icon icon-purple">🌐</div>
+                <h3>企业网站建设</h3>
+                <p>响应式官网、电商商城、门户平台，SEO 友好，支持 PC 端与移动端，打造专业品牌形象。</p>
+            </div>
+            <div class="card">
+                <div class="card-icon icon-pink">📱</div>
+                <h3>APP 开发</h3>
+                <p>iOS / Android 原生开发与跨平台方案，涵盖电商、家政、物业、配送等多行业应用场景。</p>
+            </div>
+            <div class="card">
+                <div class="card-icon icon-teal">⚙️</div>
+                <h3>定制软件开发</h3>
+                <p>按需定制，从需求分析到上线运维全程服务。物业、家政、鲜花配送、商城等垂类系统均可交付。</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="cases">
+    <div class="container">
+        <div class="section-title">
+            <h2>项目案例</h2>
+            <p>深耕多行业，用技术为客户创造价值</p>
+        </div>
+        <div class="cases-grid">
+            <div class="case-card">
+                <span class="case-tag inventory">进销存</span>
+                <h3>某连锁零售企业进销存管理系统</h3>
+                <p class="case-client">行业：连锁零售 | 规模：30+ 门店</p>
+                <p class="case-desc">
+                    为连锁零售企业打造多门店进销存管理系统，实现总部统一管控下的分店独立运营。系统涵盖智能采购建议、实时库存预警、销售数据分析、供应商对账等功能模块。上线后库存周转率提升 35%，盘点效率提升 60%。
+                </p>
+                <div class="case-highlights">
+                    <span>多门店协同</span><span>智能补货</span><span>库存预警</span><span>数据看板</span>
+                </div>
+            </div>
+            <div class="case-card">
+                <span class="case-tag erp">ERP</span>
+                <h3>某制造企业 ERP 系统</h3>
+                <p class="case-client">行业：生产制造 | 规模：200+ 员工</p>
+                <p class="case-desc">
+                    为中型制造企业定制开发 ERP 系统，覆盖生产计划、物料需求、工序管理、质量检验、成本核算全流程。打通销售订单到生产排程的数据链路，实现产供销一体化管理，生产交付周期缩短 25%。
+                </p>
+                <div class="case-highlights">
+                    <span>生产排程</span><span>MRP 运算</span><span>质量管理</span><span>成本核算</span>
+                </div>
+            </div>
+            <div class="case-card">
+                <span class="case-tag crm">CRM</span>
+                <h3>某 B2B 商贸公司 CRM 系统</h3>
+                <p class="case-client">行业：B2B 贸易 | 规模：50+ 销售团队</p>
+                <p class="case-desc">
+                    为 B2B 商贸公司构建客户关系管理系统，集成客户档案、商机跟进、报价管理、合同审批、回款追踪等功能。销售漏斗可视化帮助管理层实时掌握业务进展，客户跟进效率提升 40%。
+                </p>
+                <div class="case-highlights">
+                    <span>销售漏斗</span><span>商机管理</span><span>合同审批</span><span>移动端</span>
+                </div>
+            </div>
+            <div class="case-card">
+                <span class="case-tag web">电商商城</span>
+                <h3>某鲜花连锁品牌线上商城</h3>
+                <p class="case-client">行业：鲜花零售 | 规模：20+ 门店</p>
+                <p class="case-desc">
+                    为鲜花连锁品牌搭建 O2O 线上商城，支持 LBS 定位就近门店配送、节日预售、花束定制、会员积分体系。整合第三方配送平台，实现下单到签收全链路跟踪，节日峰值订单处理能力达 5000+ 单/日。
+                </p>
+                <div class="case-highlights">
+                    <span>LBS 定位</span><span>节日预售</span><span>会员系统</span><span>配送追踪</span>
+                </div>
+            </div>
+            <div class="case-card">
+                <span class="case-tag app">APP</span>
+                <h3>某物业管理 APP</h3>
+                <p class="case-client">行业：物业管理 | 服务：5000+ 业主</p>
+                <p class="case-desc">
+                    为物业管理公司开发业主服务 APP，涵盖在线缴费、报事报修、小区公告、门禁通行、社区商城等功能。管理后台支持工单派发、设备巡检、收费统计，大幅降低物业管理人力成本。
+                </p>
+                <div class="case-highlights">
+                    <span>在线缴费</span><span>报修工单</span><span>门禁集成</span><span>社区商城</span>
+                </div>
+            </div>
+            <div class="case-card">
+                <span class="case-tag custom">定制系统</span>
+                <h3>某家政服务平台</h3>
+                <p class="case-client">行业：家政服务 | 覆盖：全城</p>
+                <p class="case-desc">
+                    为家政公司从零搭建线上服务平台，含用户端小程序、阿姨端 APP、管理后台。功能覆盖服务预约、智能派单、服务评价、薪资结算、培训考核。平台上线后月订单量稳定增长至 3000+ 单。
+                </p>
+                <div class="case-highlights">
+                    <span>智能派单</span><span>小程序+APP</span><span>薪资结算</span><span>服务评价</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="pricing">
+    <div class="container">
+        <div class="section-title">
+            <h2>合作方式</h2>
+            <p>灵活透明，按需报价</p>
+        </div>
+        <div class="pricing-box">
+            <p class="price-label">价格模式</p>
+            <p class="price-value">待议 / 按需报价</p>
+            <p class="price-note">
+                每个项目需求不同，我们会在充分沟通后提供透明报价。<br>
+                常规项目开发和维护成本远低于市场均价，<br>
+                欢迎联系我们获取免费需求评估与方案建议。
+            </p>
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <div class="container">
+        <div class="section-title">
+            <h2>联系我们</h2>
+            <p>有项目需求？一起聊聊</p>
+        </div>
+        <div class="contact-box">
+            <h3>贵州解忧信息科技有限公司</h3>
+            <p class="cta-text">全品类软件开发 · 价格实惠 · 品质保障</p>
+            <a href="mailto:guizhoujieyouxinxikeji@gmail.com" class="email">guizhoujieyouxinxikeji@gmail.com</a>
+            <br><br>
+            <a href="mailto:guizhoujieyouxinxikeji@gmail.com" class="btn btn-primary">发送邮件咨询</a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2026 贵州解忧信息科技有限公司 | 专业软件开发服务商</p>
+</footer>
+
+</body>
+</html>
